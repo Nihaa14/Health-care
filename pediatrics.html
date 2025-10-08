@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Pediatrics - Make an Appointment</title>
+<style>
+  body{font-family:Arial;background:#fff8e1;padding:20px;}
+  h1{color:#f57f17;}
+  .service-btn{padding:10px 20px;margin:5px;border:none;border-radius:8px;cursor:pointer;}
+  .service-btn.active{background:#f57f17;color:white;}
+  .info-section{background:#ffecb3;padding:20px;border-radius:8px;margin-top:20px;}
+  .doctor-card{background:#ffe082;margin:10px 0;padding:10px;border-radius:6px;}
+  .doctor-name{color:#e65100;text-decoration:underline;cursor:pointer;}
+  .prescription{display:none;background:#fff3e0;padding:10px;border-radius:6px;}
+</style>
+</head>
+<body>
+<h1>Make an Appointment - Pediatrics 👶</h1>
+
+<div>
+  <button class="service-btn active" data-service="homeVisit">🏠 Home Visit</button>
+  <button class="service-btn" data-service="clinicVisit">🏥 Clinic Visit</button>
+  <button class="service-btn" data-service="ambulance">🚑 Ambulance</button>
+</div>
+
+<div id="infoSection" class="info-section"></div>
+
+<script>
+const doctorsData={
+  homeVisit:[{hospital:"ChildCare Home Service",name:"Dr. Meena Patel",phone:"+91-9988776655",experience:"9 years",lastPrescription:"Advised oral rehydration and routine vaccination follow-up."}],
+  clinicVisit:[{hospital:"LittleHearts Hospital",name:"Dr. Ravi Krishnan",phone:"+91-9001112233",experience:"14 years",lastPrescription:"Conducted growth checkup; prescribed multivitamin syrup."}],
+  ambulance:[{hospital:"Pediatric Emergency Unit",name:"Ambulance Service",phone:"+91-9888123456",experience:"24/7",lastPrescription:"Provided emergency pediatric oxygen support."}]
+};
+
+function render(service){
+  const info=document.getElementById("infoSection");
+  info.innerHTML="";
+  doctorsData[service].forEach((doc,i)=>{
+    const div=document.createElement("div");
+    div.className="doctor-card";
+    div.innerHTML=`<h3 class='doctor-name' data-id='${i}'>${doc.name}</h3>
+    <p><b>Hospital:</b> ${doc.hospital}</p>
+    <p><b>Phone:</b> ${doc.phone}</p>
+    <p><b>Experience:</b> ${doc.experience}</p>
+    <div id='pres-${i}' class='prescription'>${doc.lastPrescription}</div>`;
+    info.appendChild(div);
+  });
+  document.querySelectorAll(".doctor-name").forEach(n=>{
+    n.onclick=()=>{document.querySelectorAll(".prescription").forEach(p=>p.style.display="none");
+    const el=document.getElementById(`pres-${n.dataset.id}`);
+    el.style.display=el.style.display==="block"?"none":"block";}
+  });
+}
+let current="homeVisit"; render(current);
+document.querySelectorAll(".service-btn").forEach(btn=>{
+  btn.onclick=()=>{document.querySelectorAll(".service-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active"); render(btn.dataset.service);}
+});
+</script>
+</body>
+</html>

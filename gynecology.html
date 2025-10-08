@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Gynecology - Make an Appointment</title>
+<style>
+  body{font-family:Arial;background:#f3e5f5;padding:20px;}
+  h1{color:#6a1b9a;}
+  .service-btn{padding:10px 20px;margin:5px;border:none;border-radius:8px;cursor:pointer;}
+  .service-btn.active{background:#6a1b9a;color:white;}
+  .info-section{background:#e1bee7;padding:20px;border-radius:8px;margin-top:20px;}
+  .doctor-card{background:#ce93d8;margin:10px 0;padding:10px;border-radius:6px;}
+  .doctor-name{color:#4a148c;text-decoration:underline;cursor:pointer;}
+  .prescription{display:none;background:#f3e5f5;padding:10px;border-radius:6px;}
+</style>
+</head>
+<body>
+<h1>Make an Appointment - Gynecology 👩‍⚕</h1>
+
+<div>
+  <button class="service-btn active" data-service="homeVisit">🏠 Home Visit</button>
+  <button class="service-btn" data-service="clinicVisit">🏥 Clinic Visit</button>
+  <button class="service-btn" data-service="ambulance">🚑 Ambulance</button>
+</div>
+
+<div id="infoSection" class="info-section"></div>
+
+<script>
+const doctorsData={
+  homeVisit:[{hospital:"Women's Wellness Clinic",name:"Dr. Kavya Iyer",phone:"+91-9888877777",experience:"13 years",lastPrescription:"Recommended ultrasound and iron supplements."}],
+  clinicVisit:[{hospital:"MotherCare Hospital",name:"Dr. Priya Deshmukh",phone:"+91-9777766666",experience:"15 years",lastPrescription:"Performed prenatal checkup; prescribed folic acid tablets."}],
+  ambulance:[{hospital:"Gyne Emergency Response",name:"Ambulance Service",phone:"+91-9666655555",experience:"24/7",lastPrescription:"Handled labor emergency and stabilized mother."}]
+};
+
+function render(service){
+  const info=document.getElementById("infoSection");
+  info.innerHTML="";
+  doctorsData[service].forEach((doc,i)=>{
+    const div=document.createElement("div");
+    div.className="doctor-card";
+    div.innerHTML=`<h3 class='doctor-name' data-id='${i}'>${doc.name}</h3>
+    <p><b>Hospital:</b> ${doc.hospital}</p>
+    <p><b>Phone:</b> ${doc.phone}</p>
+    <p><b>Experience:</b> ${doc.experience}</p>
+    <div id='pres-${i}' class='prescription'>${doc.lastPrescription}</div>`;
+    info.appendChild(div);
+  });
+  document.querySelectorAll(".doctor-name").forEach(n=>{
+    n.onclick=()=>{document.querySelectorAll(".prescription").forEach(p=>p.style.display="none");
+    const el=document.getElementById(`pres-${n.dataset.id}`);
+    el.style.display=el.style.display==="block"?"none":"block";}
+  });
+}
+let current="homeVisit"; render(current);
+document.querySelectorAll(".service-btn").forEach(btn=>{
+  btn.onclick=()=>{document.querySelectorAll(".service-btn").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active"); render(btn.dataset.service);}
+});
+</script>
+</body>
+</html>

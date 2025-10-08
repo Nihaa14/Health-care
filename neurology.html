@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Neurology - Make an Appointment</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f8ff;
+    padding: 20px;
+    color: #333;
+  }
+  h1, h2 {
+    color: #222;
+  }
+  .service-options {
+    margin-bottom: 20px;
+  }
+  .service-btn {
+    background-color: #e7e7e7;
+    border: none;
+    padding: 10px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .service-btn.active {
+    background-color: #333;
+    color: white;
+  }
+  .info-section {
+    margin-top: 30px;
+    padding: 20px;
+    border-radius: 10px;
+    background-color: #e8f5e9;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    min-height: 150px;
+  }
+  .doctor-card {
+    background-color: #dcedc8;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 5px solid #4caf50;
+    transition: transform 0.2s;
+  }
+  .doctor-card:hover {
+    transform: scale(1.02);
+    background-color: #d0e8b8;
+  }
+  .doctor-name {
+    margin: 0 0 10px;
+    color: #2e7d32;
+    cursor: pointer;
+    text-decoration: underline;
+  }
+  .doctor-name:hover {
+    color: #1b5e20;
+  }
+  .doctor-card p {
+    margin: 5px 0;
+  }
+  .prescription {
+    background-color: #f0fff0;
+    border: 1px solid #4caf50;
+    padding: 10px;
+    margin-top: 10px;
+    border-radius: 6px;
+    font-style: italic;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1>Make an Appointment - Neurology 🧠</h1>
+
+<div class="service-options">
+  <button class="service-btn active" data-service="homeVisit">🏠 Home visit</button>
+  <button class="service-btn" data-service="clinicVisit">📋 Clinic visit</button>
+  <button class="service-btn" data-service="ambulance">🚑 Ambulance</button>
+</div>
+
+<div id="infoSection" class="info-section"></div>
+
+<script>
+  const serviceButtons = document.querySelectorAll(".service-btn");
+  const infoDiv = document.getElementById("infoSection");
+
+  const doctorsData = {
+    homeVisit: [
+      {
+        hospital: "NeuroCare Hospital",
+        name: "Dr. Kavita Sharma",
+        phone: "+91-9875567890",
+        experience: "14 years",
+        lastPrescription: "Prescribed anti-epileptic medication; advised follow-up MRI."
+      }
+    ],
+    clinicVisit: [
+      {
+        hospital: "NeuroCare Hospital",
+        name: "Dr. Kavita Sharma",
+        phone: "+91-9875567890",
+        experience: "14 years",
+        lastPrescription: "Clinic visit: Reviewed EEG results; adjusted medication dosage."
+      }
+    ],
+    ambulance: [
+      {
+        hospital: "Emergency Neuro Ambulance",
+        name: "Ambulance Service",
+        phone: "+91-9005566778",
+        experience: "24/7 Service",
+        lastPrescription: "Emergency neurological care; stabilized patient during transport."
+      }
+    ]
+  };
+
+  let currentService = "homeVisit";
+
+  function renderDoctors(service) {
+    infoDiv.innerHTML = "";
+    const doctors = doctorsData[service] || [];
+    if (doctors.length === 0) {
+      infoDiv.innerHTML = "<p>No doctors available for this service.</p>";
+      return;
+    }
+    doctors.forEach((doc, idx) => {
+      const docCard = document.createElement("div");
+      docCard.className = "doctor-card";
+      docCard.innerHTML = `
+        <h3 class="doctor-name" data-index="${idx}">${doc.name}</h3>
+        <p><strong>Hospital:</strong> ${doc.hospital}</p>
+        <p><strong>Phone:</strong> ${doc.phone}</p>
+        <p><strong>Experience:</strong> ${doc.experience}</p>
+        <div class="prescription" id="prescription-${idx}">${doc.lastPrescription}</div>
+      `;
+      infoDiv.appendChild(docCard);
+    });
+
+    document.querySelectorAll(".doctor-name").forEach(nameEl => {
+      nameEl.addEventListener("click", () => {
+        const idx = nameEl.getAttribute("data-index");
+        const prescDiv = document.getElementById(`prescription-${idx}`);
+        const isVisible = prescDiv.style.display === "block";
+        // Hide all prescriptions first
+        document.querySelectorAll(".prescription").forEach(p => p.style.display = "none");
+        // Toggle current
+        prescDiv.style.display = isVisible ? "none" : "block";
+      });
+    });
+  }
+
+  serviceButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      serviceButtons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      currentService = btn.getAttribute("data-service");
+      renderDoctors(currentService);
+    });
+  });
+
+  renderDoctors(currentService);
+</script>
+</body>
+</html>

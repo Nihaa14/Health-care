@@ -1,0 +1,120 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Ambulance Info</title>
+  <style>
+    body {
+      background: #fff9f9;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 30px;
+      color: #333;
+    }
+    h1 {
+      color: #d63636;
+      text-align: center;
+      margin-bottom: 40px;
+      font-weight: 700;
+      font-size: 2.8rem;
+      text-shadow: 1px 1px 3px #f2bdbd;
+    }
+    .ambulance-card {
+      background: #ffe6e6;
+      border-radius: 16px;
+      box-shadow: 0 4px 15px rgba(214,54,54,0.3);
+      margin: 20px auto;
+      max-width: 480px;
+      padding: 25px 30px;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    .ambulance-card:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 25px rgba(214,54,54,0.5);
+    }
+    .ambulance-icon {
+      font-size: 3.5rem;
+      color: #d63636;
+      background: #fff0f0;
+      padding: 15px;
+      border-radius: 50%;
+      box-shadow: 0 2px 10px #f2bdbd;
+      flex-shrink: 0;
+    }
+    .info {
+      flex-grow: 1;
+    }
+    .vehicle-number {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #b22222;
+      margin-bottom: 10px;
+      letter-spacing: 1.2px;
+    }
+    .driver-name {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: #7a0d0d;
+    }
+    .driver-details {
+      font-size: 0.95rem;
+      color: #551111;
+      opacity: 0.85;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🚑 Ambulance Details</h1>
+
+  <div id="ambulanceList"></div>
+
+  <script>
+    // Ambulance data array
+    const ambulances = [
+      {
+        vehicleNumber: "AMB-1098",
+        driverName: "John Carter",
+        phone: "987-654-3210",
+        experience: 7
+      },
+      {
+        vehicleNumber: "AMB-2354",
+        driverName: "Linda Blake",
+        phone: "876-543-2109",
+        experience: 12
+      },
+      {
+        vehicleNumber: "AMB-7856",
+        driverName: "Samuel Lee",
+        phone: "765-432-1098",
+        experience: 5
+      }
+    ];
+
+    const ambulanceListDiv = document.getElementById('ambulanceList');
+
+    // Render ambulance cards dynamically
+    ambulances.forEach(amb => {
+      const card = document.createElement('div');
+      card.className = 'ambulance-card';
+
+      card.innerHTML = `
+        <div class="ambulance-icon">🚑</div>
+        <div class="info">
+          <div class="vehicle-number">${amb.vehicleNumber}</div>
+          <div class="driver-name">Driver: ${amb.driverName}</div>
+          <div class="driver-details">📞 ${amb.phone} | 🚦 ${amb.experience} years experience</div>
+        </div>
+      `;
+
+      ambulanceListDiv.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

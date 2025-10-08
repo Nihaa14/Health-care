@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Healthcare App - Appointment</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-window">
+    <section class="appointment-screen">
+        <header>
+            
+            <a href="index.html" class="back-btn"><button>Back</button></a> 
+            <h1>Make an Appointment</h1>
+        </header>
+      <h3>How can we help you?</h3>
+      <div class="options">
+        <div class="option" onclick="showDetails('home')">🏠 Home visit</div>
+        <div class="option" onclick="showDetails('clinic')"> <a href="hospital.html">🏥 Clinic visit</a></div>
+        <div class="option" onclick="showDetails('ambulance')"><a href="ambulance.html">🚑 Ambulance</a></div>
+      </div>
+
+      <h3>Popular categories</h3>
+      <div class="categories">
+   
+
+  <div class="category cardiology"><a href="cardiology.html">❤️ Cardiology</a></div>
+  <div class="category pulmonology"><a href="pulmonology.html">🫁 Pulmonology</a></div>
+  <div class="category neurology"><a href="neurology.html">🧠 Neurology</a></div>
+  <div class="category dermatology"><a href="dermatology.html">🧴 Dermatology</a></div>
+  <div class="category pediatrics"><a href="pediatrics.html">👶 Pediatrics</a></div>
+  <div class="category ophthalmology"><a href="ophthalmology.html">👁️ Ophthalmology</a></div>
+  <div class="category general"><a href="general.html">🩺 General Medicine</a></div>
+  <div class="category gynecology"><a href="gynecology.html">👩‍⚕️ Gynecology</a></div>
+
+
+      </div>
+
+      <!-- Doctor Details Modal -->
+      <div id="detailsModal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn" onclick="closeModal()">&times;</span>
+          <h3 id="serviceTitle">Doctor Details</h3>
+          <p><strong>Name:</strong> <span id="doctorName"></span></p>
+          <p><strong>Contact:</strong> <span id="doctorContact"></span></p>
+          <p><strong>Specialty:</strong> <span id="doctorSpecialty"></span></p>
+
+          <div class="modal-actions">
+            <button class="btn-action">📞 Call Doctor</button>
+            <button class="btn-action">📅 Book Appointment</button>
+          </div>
+        </div>
+      </div>
+
+      <footer>
+        <nav>
+          <a href="#">🏠</a>
+          <a href="hospital.html">📅</a>
+          
+          <a href="login.html">👤</a>
+        </nav>
+      </footer>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
